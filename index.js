@@ -163,10 +163,12 @@ const client = new Client({
 client.once('ready', async () => {
   console.log(`Logged in as ${client.user.tag}`);
   await registerCommands().catch((e) => console.error('Register commands error:', e.message));
-  for (const guild of client.guilds.cache.values()) {
-    const count = await syncAllMembersRole(guild);
-    if (count > 0) console.log(`[AutoRole] Synced ${count} members in ${guild.name}`);
-  }
+  setTimeout(async () => {
+    for (const guild of client.guilds.cache.values()) {
+      const count = await syncAllMembersRole(guild);
+      if (count > 0) console.log(`[AutoRole] Synced ${count} members in ${guild.name}`);
+    }
+  }, 5000);
 });
 
 client.on('guildMemberAdd', async (member) => {
@@ -186,8 +188,9 @@ client.on('messageCreate', async (message) => {
 client.on('interactionCreate', async (interaction) => {
   try {
     if (interaction.isChatInputCommand() && interaction.commandName === 'panel') {
-      await interaction.reply({ content: '✅ Đã gửi Panel Dynex Hub!', ephemeral: true });
+      await interaction.deferReply({ ephemeral: true });
       await interaction.channel.send(buildPanelMessage());
+      await interaction.editReply('✅ Đã gửi Panel Dynex Hub!');
       return;
     }
 
