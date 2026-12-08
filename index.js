@@ -419,4 +419,9 @@ http.createServer((req, res) => {
   console.log(`Health server listening on port ${HEALTH_PORT}`);
 });
 
-client.login(DISCORD_BOT_TOKEN);
+client.on('error', (err) => console.error('Client error:', err.message));
+client.on('shardError', (err) => console.error('Shard error:', err.message));
+
+client.login(DISCORD_BOT_TOKEN).catch((err) => {
+  console.error('DISCORD LOGIN ERROR:', err && err.message ? err.message : err);
+});
