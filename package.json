@@ -1,5 +1,5 @@
 {
-  "name": "dynex-discord-bot",
+  "name": "Dynex Bot",
   "version": "1.0.0",
   "description": "Discord Member Panel Bot for Dynex Protector",
   "main": "index.js",
